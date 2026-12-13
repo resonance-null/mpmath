@@ -480,6 +480,14 @@ def test_interval_atan2_encloses():
         z = iv.arg(iv.mpc(x, y))
         assert z.a <= t <= z.b
 
+def test_interval_atan2_negative_axis_from_below():
+    y = iv.mpf([-1, 0])
+    for x in (-1, iv.mpf([-2, -1]), iv.mpf([-1, 1])):
+        for angle in (iv.atan2(y, x), iv.arg(iv.mpc(x, y))):
+            assert angle.a == -iv.pi.b
+            assert angle.b == iv.pi.b
+    assert iv.atan2(iv.mpf([-2, -1]), -1).b < 0
+
 def test_interval_atan2_real_line():
     assert iv.atan2(0, iv.mpf([1, 2])) == 0
     assert iv.atan2(0, iv.mpf([-2, -1])) == iv.pi

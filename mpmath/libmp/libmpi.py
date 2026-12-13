@@ -723,14 +723,14 @@ def mpi_atan2(y, x, prec):
             a = mpf_atan2(yb, xb, prec, round_floor)
         else:
             a = mpf_atan2(ya, xb, prec, round_floor)
-    # Lower half-plane
-    elif mpf_le(yb, fzero):
+    # On the negative axis the angle jumps from -pi to pi at y = 0.
+    elif mpf_lt(yb, fzero):
         a = mpf_atan2(yb, xa, prec, round_floor)
         if mpf_le(xb, fzero):
             b = mpf_atan2(ya, xb, prec, round_ceiling)
         else:
             b = mpf_atan2(yb, xb, prec, round_ceiling)
-    # Covering the origin
+    # The box meets the negative real axis from below.
     else:
         b = mpf_pi(prec, round_ceiling)
         a = mpf_neg(b)
