@@ -1,0 +1,8 @@
+base da32e879c3295bab9cdec793023433903b05b57f
+Example angle: [3.141592653589793116, -2.356194490192344837]
+mpmath atan2 / arg boxes: 72 discrepancies / 252
+Machin rational bound, both APIs at 24/53/113 bits: fails
+patch 423baf1d6ee768d9083fe130d03d9e4b53366901
+Example angle: [-3.1415926535897935601, 3.1415926535897935601]
+mpmath atan2 / arg boxes: 0 discrepancies / 252
+Machin rational bound, both APIs at 24/53/113 bits: passes
